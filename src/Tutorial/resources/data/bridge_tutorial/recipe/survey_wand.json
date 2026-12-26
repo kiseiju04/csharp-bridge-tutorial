@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" G", "S "],
+  "key": {
+    "G": { "item": "minecraft:glowstone_dust" },
+    "S": { "item": "minecraft:stick" }
+  },
+  "result": { "id": "bridge_tutorial:survey_wand", "count": 1 }
+}
+

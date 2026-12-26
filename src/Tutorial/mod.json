@@ -1,0 +1,169 @@
+{
+  "apiVersion": 1,
+  "id": "bridge_tutorial",
+  "version": "1.0.0",
+  "name": "BridgeTutorial",
+  "assembly": "BridgeTutorial.dll",
+  "entryPoint": "BridgeTutorial.BridgeTutorialMod",
+  "earlyEntryPoint": "BridgeTutorial.BootstrapMixins",
+  "bytecodeEntryPoint": "BridgeTutorial.BootstrapBytecode",
+  "license": "MIT",
+  "description": "Learn C# modding with trail markers, a network panel, events and runtime transformations.",
+  "bytecodeTransforms": [
+    {
+      "id": "add_bootstrap_probe",
+      "target": "net.minecraft.server.Bootstrap",
+      "phase": "before"
+    },
+    {
+      "id": "update_bootstrap_probe",
+      "target": "net.minecraft.server.Bootstrap",
+      "phase": "after"
+    }
+  ],
+  "mixins": [
+    {
+      "id": "bootstrap",
+      "target": "net.minecraft.server.Bootstrap",
+      "method": "bootStrap()V",
+      "at": {
+        "value": "RETURN"
+      },
+      "static": true,
+      "early": true
+    },
+    {
+      "id": "marker_name",
+      "target": "net.minecraft.world.item.Item",
+      "method": "getDescriptionId()Ljava/lang/String;",
+      "at": {
+        "value": "RETURN"
+      },
+      "cancellable": true
+    },
+    {
+      "id": "marker_duration",
+      "target": "net.minecraft.world.item.Item",
+      "method": "getUseDuration(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)I",
+      "at": {
+        "value": "HEAD"
+      },
+      "cancellable": true
+    },
+    {
+      "id": "marker_growth",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "grow(I)V",
+      "at": {
+        "value": "INVOKE",
+        "target": "Lnet/minecraft/world/item/ItemStack;setCount(I)V",
+        "ordinal": 0
+      },
+      "cancellable": true
+    },
+    {
+      "id": "marker_limit",
+      "kind": "redirect",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "limitSize(I)V",
+      "at": {
+        "value": "INVOKE",
+        "target": "Lnet/minecraft/world/item/ItemStack;setCount(I)V"
+      },
+      "handlerDescriptor": "(Lnet/minecraft/world/item/ItemStack;I)V"
+    },
+    {
+      "id": "marker_shrink",
+      "kind": "modifyArg",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "shrink(I)V",
+      "at": {
+        "value": "INVOKE",
+        "target": "Lnet/minecraft/world/item/ItemStack;grow(I)V"
+      },
+      "handlerDescriptor": "(I)I",
+      "index": 0
+    },
+    {
+      "id": "marker_consume",
+      "kind": "modifyArgs",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "consume(ILnet/minecraft/world/entity/LivingEntity;)V",
+      "at": {
+        "value": "INVOKE",
+        "target": "Lnet/minecraft/world/item/ItemStack;shrink(I)V"
+      }
+    },
+    {
+      "id": "marker_count",
+      "kind": "modifyVariable",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "setCount(I)V",
+      "at": {
+        "value": "HEAD"
+      },
+      "handlerDescriptor": "(I)I",
+      "index": 1,
+      "argsOnly": true
+    },
+    {
+      "id": "marker_stacking",
+      "kind": "modifyConstant",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "isStackable()Z",
+      "handlerDescriptor": "(I)I",
+      "constant": {
+        "intValue": 1,
+        "ordinal": 0
+      }
+    },
+    {
+      "id": "marker_bar_width",
+      "kind": "overwrite",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "getBarWidth()I"
+    },
+    {
+      "id": "marker_copy",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "copyWithCount(I)Lnet/minecraft/world/item/ItemStack;",
+      "at": {
+        "value": "INVOKE",
+        "target": "Lnet/minecraft/world/item/ItemStack;setCount(I)V"
+      },
+      "localTypes": [
+        "Lnet/minecraft/world/item/ItemStack;"
+      ],
+      "cancellable": true
+    },
+    {
+      "id": "raw_count",
+      "kind": "accessor",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "count",
+      "handlerDescriptor": "()I"
+    },
+    {
+      "id": "set_raw_count",
+      "kind": "accessor",
+      "target": "net.minecraft.world.item.ItemStack",
+      "method": "count",
+      "handlerDescriptor": "(I)V"
+    },
+    {
+      "id": "raw_description",
+      "kind": "invoker",
+      "target": "net.minecraft.world.item.Item",
+      "method": "getOrCreateDescriptionId",
+      "handlerDescriptor": "()Ljava/lang/String;"
+    },
+    {
+      "id": "add_widget",
+      "kind": "invoker",
+      "side": "client",
+      "target": "net.minecraft.client.gui.screens.Screen",
+      "method": "addRenderableWidget",
+      "handlerDescriptor": "(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;"
+    }
+  ]
+}

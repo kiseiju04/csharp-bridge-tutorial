@@ -1,0 +1,10 @@
+{
+  "item.bridge_tutorial.glowing_marker_mixin": "Segnale luccicante",
+  "block.bridge_tutorial.trail_marker": "Segnavia",
+  "screen.bridge_tutorial.title": "Ping Panel",
+  "key.bridge_tutorial.open": "Apri pannello ping",
+  "item.bridge_tutorial.survey_wand": "Bacchetta da rilievo",
+  "item.bridge_tutorial.glowing_marker": "Segnale luccicante",
+  "screen.bridge_tutorial.send": "Invia ping",
+  "item.bridge_tutorial.field_dressing": "Benda"
+}

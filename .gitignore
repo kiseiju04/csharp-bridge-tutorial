@@ -1,0 +1,10 @@
+.kit/
+.tools/
+**/.csbridge/
+**/bin/
+**/obj/
+artifacts/
+.vs/
+.idea/
+*.user
+*.zip

@@ -1,0 +1,10 @@
+{
+  "item.bridge_tutorial.glowing_marker_mixin": "Glowing Marker",
+  "block.bridge_tutorial.trail_marker": "Trail Marker",
+  "screen.bridge_tutorial.title": "Ping Panel",
+  "key.bridge_tutorial.open": "Open Ping Panel",
+  "item.bridge_tutorial.survey_wand": "Survey Wand",
+  "item.bridge_tutorial.glowing_marker": "Glowing Marker",
+  "screen.bridge_tutorial.send": "Send ping",
+  "item.bridge_tutorial.field_dressing": "Field Dressing"
+}
